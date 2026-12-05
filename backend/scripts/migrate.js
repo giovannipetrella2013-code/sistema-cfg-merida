@@ -4,9 +4,9 @@ const { Client } = require('pg');
 
 async function main() {
   const url = process.env.MIGRATION_DATABASE_URL || process.env.DATABASE_URL;
-  const password = process.env.DB_APP_PASSWORD;
-  if (!url || !password) {
-    console.error('Se requieren MIGRATION_DATABASE_URL y DB_APP_PASSWORD.');
+  const password = process.env.DB_APP_PASSWORD ?? '';
+  if (!url) {
+    console.error('Se requiere MIGRATION_DATABASE_URL o DATABASE_URL.');
     process.exitCode = 1;
     return;
   }

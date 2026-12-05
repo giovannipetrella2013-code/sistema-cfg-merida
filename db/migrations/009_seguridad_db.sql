@@ -16,10 +16,20 @@ BEGIN
 END
 $$;
 
-ALTER ROLE sigmpp_app WITH PASSWORD '__DB_APP_PASSWORD__';
+DO $$
+BEGIN
+  IF '__DB_APP_PASSWORD__' NOT IN ('__DB_APP_PASSWORD__', '') THEN
+    EXECUTE format('ALTER ROLE sigmpp_app WITH PASSWORD %L', '__DB_APP_PASSWORD__');
+  END IF;
+END
+$$;
 
-REVOKE ALL ON DATABASE sigmpp FROM PUBLIC;
-GRANT CONNECT ON DATABASE sigmpp TO sigmpp_app;
+DO $$
+BEGIN
+  EXECUTE format('REVOKE ALL ON DATABASE %I FROM PUBLIC', current_database());
+  EXECUTE format('GRANT CONNECT ON DATABASE %I TO sigmpp_app', current_database());
+END
+$$;
 
 REVOKE ALL ON SCHEMA sigmpp FROM PUBLIC;
 REVOKE CREATE ON SCHEMA sigmpp FROM sigmpp_app;
