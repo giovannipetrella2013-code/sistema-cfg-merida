@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Sincronización y alertas administrativas</title>
+  <desc id="desc">Botón de sincronización Google Sheet y panel de incidencias del administrador.</desc>
+  <rect width="1000" height="430" rx="18" fill="#f4f7fb"/>
+  <text x="32" y="38" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#0b3b6f">Proyectos y Gestión · pasos 3 y 4</text>
+
+  <rect x="32" y="58" width="600" height="330" rx="12" fill="#ffffff" stroke="#d7e2ee"/>
+  <rect x="32" y="58" width="600" height="38" rx="12" fill="#0b3b6f"/>
+  <text x="50" y="83" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Proyectos · Registro, Monitoreo y Edición Google Sheet</text>
+  <rect x="50" y="112" width="230" height="34" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+  <circle cx="70" cy="129" r="5" fill="#10b981"/>
+  <text x="84" y="133" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#065f46">Sincronización Google Sheet</text>
+  <text x="296" y="133" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b"> Abrir para revisar estado y actualizar</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="50" y="166" width="564" height="52" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+    <text x="66" y="186" font-size="11" font-weight="700" fill="#065f46">Última sincronización correcta</text>
+    <text x="66" y="204" font-size="10" fill="#047857">Registros procesados · columnas normalizadas · catálogo de 83 variables disponible</text>
+
+    <rect x="50" y="232" width="564" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="66" y="252" font-size="11" font-weight="700" fill="#334155">Revisar incidencias del Sheet</text>
+    <text x="66" y="270" font-size="10" fill="#64748b">Críticas, subsanables y documentación fuera de plazo antes de publicar el reporte</text>
+
+    <rect x="50" y="300" width="170" height="34" rx="8" fill="#0f766e"/>
+    <text x="135" y="322" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Abrir expediente</text>
+    <rect x="232" y="300" width="190" height="34" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="327" y="322" text-anchor="middle" font-size="11" fill="#334155">Registrar nuevo proyecto</text>
+    <rect x="434" y="300" width="180" height="34" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="524" y="322" text-anchor="middle" font-size="11" fill="#334155">Editar variables marcadas</text>
+  </g>
+
+  <rect x="650" y="58" width="318" height="330" rx="12" fill="#ffffff" stroke="#d7e2ee"/>
+  <rect x="650" y="58" width="318" height="38" rx="12" fill="#1e3a8a"/>
+  <text x="668" y="83" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Gestión y alertas</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="668" y="112" width="282" height="46" rx="8" fill="#fef2f2" stroke="#fecaca"/>
+    <text x="682" y="130" font-size="11" font-weight="700" fill="#991b1b">3 incidencias críticas</text>
+    <text x="682" y="147" font-size="10" fill="#7f1d1d">Requieren subsanación inmediata</text>
+
+    <rect x="668" y="170" width="282" height="46" rx="8" fill="#fff7ed" stroke="#fed7aa"/>
+    <text x="682" y="188" font-size="11" font-weight="700" fill="#9a3412">7 por vencer</text>
+    <text x="682" y="205" font-size="10" fill="#7c2d12">Revisar fechas de entrega y firmas</text>
+
+    <rect x="668" y="228" width="282" height="46" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="682" y="246" font-size="11" font-weight="700" fill="#1e40af">Configuración de alertas</text>
+    <text x="682" y="263" font-size="10" fill="#1e3a8a">Ajustar parámetros y guardar</text>
+
+    <rect x="668" y="296" width="282" height="34" rx="8" fill="#1d4ed8"/>
+    <text x="809" y="318" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Actualizar estatus seleccionado</text>
+  </g>
+  <text x="32" y="410" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#64748b">Regla operativa: sincronice antes de revisar alertas; verifique el baremo y luego genere el reporte oficial.</text>
+</svg>

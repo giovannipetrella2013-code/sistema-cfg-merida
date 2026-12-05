@@ -1,0 +1,122 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: sigmpp-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB requerida}
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER requerido}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD requerida}
+      TZ: America/Caracas
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks:
+      - sigmpp
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: sigmpp-api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      PORT: 3000
+      DATABASE_URL: postgresql://${DB_APP_USER:?DB_APP_USER requerido}:${DB_APP_PASSWORD:?DB_APP_PASSWORD requerida}@db:5432/${POSTGRES_DB:?POSTGRES_DB requerida}
+      TRUST_PROXY: ${TRUST_PROXY:?TRUST_PROXY requerido}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET requerida}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-15m}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?ENCRYPTION_KEY requerida}
+      ENCRYPTION_KEY_VERSION: ${ENCRYPTION_KEY_VERSION:?ENCRYPTION_KEY_VERSION requerido}
+      CORS_ORIGIN: ${CORS_ORIGIN:?CORS_ORIGIN requerido}
+      UPSTASH_REDIS_REST_URL: ${UPSTASH_REDIS_REST_URL:-}
+      UPSTASH_REDIS_REST_TOKEN: ${UPSTASH_REDIS_REST_TOKEN:-}
+      RATE_LIMIT_LOGIN_MAX: ${RATE_LIMIT_LOGIN_MAX:-5}
+      RATE_LIMIT_LOGIN_WINDOW: ${RATE_LIMIT_LOGIN_WINDOW:-15 m}
+      RATE_LIMIT_AUTH_MAX: ${RATE_LIMIT_AUTH_MAX:-10}
+      RATE_LIMIT_AUTH_WINDOW: ${RATE_LIMIT_AUTH_WINDOW:-15 m}
+      RATE_LIMIT_MUTACION_MAX: ${RATE_LIMIT_MUTACION_MAX:-60}
+      RATE_LIMIT_MUTACION_WINDOW: ${RATE_LIMIT_MUTACION_WINDOW:-15 m}
+      RATE_LIMIT_LECTURA_MAX: ${RATE_LIMIT_LECTURA_MAX:-300}
+      RATE_LIMIT_LECTURA_WINDOW: ${RATE_LIMIT_LECTURA_WINDOW:-15 m}
+      RATE_LIMIT_RECUPERACION_MAX: ${RATE_LIMIT_RECUPERACION_MAX:-3}
+      RATE_LIMIT_RECUPERACION_WINDOW: ${RATE_LIMIT_RECUPERACION_WINDOW:-15 m}
+      RATE_LIMIT_IMPORTACION_MAX: ${RATE_LIMIT_IMPORTACION_MAX:-5}
+      RATE_LIMIT_IMPORTACION_WINDOW: ${RATE_LIMIT_IMPORTACION_WINDOW:-15 m}
+      RATE_LIMIT_CATALOGO_MAX: ${RATE_LIMIT_CATALOGO_MAX:-120}
+      RATE_LIMIT_CATALOGO_WINDOW: ${RATE_LIMIT_CATALOGO_WINDOW:-15 m}
+      ADMIN_SECURITY_EMAIL: ${ADMIN_SECURITY_EMAIL:?ADMIN_SECURITY_EMAIL requerido}
+      ADMIN_SECURITY_DEV_MODE: ${ADMIN_SECURITY_DEV_MODE:-false}
+      API_PUBLIC_URL: ${API_PUBLIC_URL:?API_PUBLIC_URL requerida}
+      GOOGLE_SHEET_CSV_URL: ${GOOGLE_SHEET_CSV_URL:?GOOGLE_SHEET_CSV_URL requerida}
+      DATA_COMUNAS_CSV_URL: ${DATA_COMUNAS_CSV_URL:?DATA_COMUNAS_CSV_URL requerida}
+      CONSEJOS_COMUNALES_CSV_URL: ${CONSEJOS_COMUNALES_CSV_URL:?CONSEJOS_COMUNALES_CSV_URL requerida}
+      GOOGLE_SHEET_WEBHOOK_SECRET: ${GOOGLE_SHEET_WEBHOOK_SECRET:?GOOGLE_SHEET_WEBHOOK_SECRET requerida}
+      SMTP_HOST: ${SMTP_HOST:?SMTP_HOST requerido}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:?SMTP_USER requerido}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:?SMTP_FROM requerido}
+      DB_SSL: ${DB_SSL:-true}
+      TZ: America/Caracas
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${API_PORT:-3000}:3000"
+    volumes:
+      - ./variables:/app/variables:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "node -e \"fetch('http://localhost:3000/api/v1/salud').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\"",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    networks:
+      - sigmpp
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: /api/v1
+    container_name: sigmpp-web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - sigmpp
+
+volumes:
+  pgdata:
+    name: sigmpp_pgdata
+
+networks:
+  sigmpp:
+    name: sigmpp_net
